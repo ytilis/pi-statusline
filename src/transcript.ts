@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { appendFile, mkdir, writeFile } from "node:fs/promises";
-import { homedir } from "node:os";
 import { join } from "node:path";
+import { getAgentDir } from "./agent-dir";
 
 interface AssistantUsageAnalysis {
   latestUsage: Record<string, unknown> | null;
@@ -81,7 +81,7 @@ export function getPiBranchEntries(ctx: any): any[] {
 }
 
 function getTranscriptDir(): string {
-  return join(homedir(), ".pi", "agent", "statusline-transcripts");
+  return join(getAgentDir(), "statusline-transcripts");
 }
 
 function getTranscriptFileName(ctx: any): string {

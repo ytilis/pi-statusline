@@ -1,10 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
-import { homedir } from "node:os";
 import { join } from "node:path";
 import type { StatusLineCommandConfig, StatusLineSettings } from "./types";
-
-const GLOBAL_SETTINGS_PATH = join(homedir(), ".pi", "agent", "settings.json");
-const PROJECT_SETTINGS_PATH = join(process.cwd(), ".pi", "settings.json");
+import { getGlobalSettingsPath } from "./agent-dir";
 
 const configCache = new Map<string, StatusLineCommandConfig | null>();
 
@@ -38,7 +35,10 @@ export function readStatusLineConfig(cwd: string): StatusLineCommandConfig | nul
     return configCache.get(cwd) ?? null;
   }
 
-  const candidates = [GLOBAL_SETTINGS_PATH, PROJECT_SETTINGS_PATH];
+  const candidates = [
+    getGlobalSettingsPath(),
+    join(process.cwd(), ".pi", "settings.json"),
+  ];
   const cwdSettingsPath = join(cwd, ".pi", "settings.json");
   if (!candidates.includes(cwdSettingsPath)) {
     candidates.push(cwdSettingsPath);
