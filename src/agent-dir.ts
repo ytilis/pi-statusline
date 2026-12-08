@@ -11,7 +11,13 @@ function harnessGetAgentDir(): AgentDirExport | null {
     // Resolve lazily, not at module load: pi's docs warn against caching the
     // agent dir at import time because --agent-dir / PI_CODING_AGENT_DIR may
     // relocate it. The harness exports getAgentDir() from its public entry.
-    const mod = require("@earendil-works/pi-coding-agent");
+    // Try this repo's declared peer dep first, then the renamed scope.
+    let mod: any;
+    try {
+      mod = require("@mariozechner/pi-coding-agent");
+    } catch {
+      mod = require("@earendil-works/pi-coding-agent");
+    }
     cachedHarnessGetAgentDir =
       typeof mod?.getAgentDir === "function" ? mod.getAgentDir : null;
   } catch {
